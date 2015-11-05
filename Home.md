@@ -17,3 +17,4 @@ $.each(list,function(i,d){console.log(d)});
 
 ### カタカナをひらがなに変換（Groovy）
 - http://npnl.hatenablog.jp/entry/20090319/1237414611
+    - 「ぷ」と「っ」がないので追加する。
