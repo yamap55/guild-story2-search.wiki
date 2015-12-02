@@ -15,6 +15,8 @@ $(".style_table tr").each(function(i,d){
 $.each(list,function(i,d){console.log(d)});
 ```
 
+- スキルを取得する場合、改行が入っているため「text()」ではなく「html()」で取得して、「```<br>```」を区切り文字に変換すると良いか。
+
 ### カタカナをひらがなに変換（Groovy）
 - http://npnl.hatenablog.jp/entry/20090319/1237414611
     - 「ぷ」と「っ」がないので追加する。
