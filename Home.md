@@ -20,3 +20,44 @@ $.each(list,function(i,d){console.log(d)});
 ### カタカナをひらがなに変換（Groovy）
 - http://npnl.hatenablog.jp/entry/20090319/1237414611
     - 「ぷ」と「っ」がないので追加する。
+
+### アイテムマスター、スキルマスターから紐付けのSQLを作成
+```groovy
+@Grab('com.xlson.groovycsv:groovycsv:1.1')
+import com.xlson.groovycsv.CsvParser
+
+def itemListPath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\item.csv/$
+def itemListText = new File(itemListPath).text
+def itemList = new CsvParser().parse(itemListText, separator: ',', quoteChar: '"')
+def skillListPath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\skill.csv/$
+def skillListText = new File(skillListPath).text
+def skillList = new CsvParser().parse(skillListText, separator: ',', quoteChar: '"')
+
+def outputPath = $/C:\work\20151211\output.sql/$
+def outputWriter = new File(outputPath).newWriter()
+
+def skillMap = [:]
+skillList.each {
+  skillMap[it["スキル名"]] = it.ID
+}
+
+def l = []
+itemList.each {
+  def itemId = it.ID
+  if (it["効果"]) {
+    it["効果"].split("　").each {
+      if (skillMap.containsKey(it)) {
+        l << ["itemId" : itemId, "skillId" : skillMap[it]]
+      } else {
+        println "${itemId}, ${it}"
+      }
+    }
+  }
+}
+
+l.each {
+  outputWriter << "INSERT INTO item_skill(item_id, skill_id) VALUES('${it.itemId}','${it.skillId}'); "
+  outputWriter << "\n"
+}
+outputWriter.close()
+```
