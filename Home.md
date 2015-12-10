@@ -61,3 +61,23 @@ l.each {
 }
 outputWriter.close()
 ```
+
+### スキルマスターからSQL作成
+```groovy
+@Grab('com.xlson.groovycsv:groovycsv:1.1')
+import com.xlson.groovycsv.CsvParser
+
+def skillListPath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\skill.csv/$
+def skillListText = new File(skillListPath).text
+def skillList = new CsvParser().parse(skillListText, separator: ',', quoteChar: '"')
+
+def outputPath = $/C:\work\20151211\skill.sql/$
+def outputWriter = new File(outputPath).newWriter()
+
+skillList.each {
+  outputWriter << "INSERT INTO m_skill(id, name, skill_type) VALUES(${it.ID},'${it.スキル名}','${it.種別}'); "
+  outputWriter << "\n"
+}
+outputWriter.close()
+null
+```
