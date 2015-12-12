@@ -56,7 +56,7 @@ itemList.each {
 }
 
 l.each {
-  outputWriter << "INSERT INTO item_skill(item_id, skill_id) VALUES('${it.itemId}','${it.skillId}'); "
+  outputWriter << "INSERT INTO item_skill(item_master_id, skill_master_id) VALUES('${it.itemId}','${it.skillId}'); "
   outputWriter << "\n"
 }
 outputWriter.close()
