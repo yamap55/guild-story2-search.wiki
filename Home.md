@@ -122,3 +122,23 @@ l.each {
 }
 outputWriter.close()
 ```
+
+### 超レアマスターからSQLを作成
+```groovy
+@Grab('com.xlson.groovycsv:groovycsv:1.1')
+import com.xlson.groovycsv.CsvParser
+
+def superRarePath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\super_rare_master.csv/$
+def superRareText = new File(superRarePath).text
+def superRareList = new CsvParser().parse(superRareText, separator: ',', quoteChar: '"')
+
+def outputPath = $/C:\work\20151227\superRare.sql/$
+def outputWriter = new File(outputPath).newWriter()
+
+superRareList.each {
+  outputWriter << "INSERT INTO m_super_rare(id, name, pronunciation) VALUES(${it.ID},'${it.名称}','${it.読みがな}'); "
+  outputWriter << "\n"
+}
+outputWriter.close()
+null
+```
