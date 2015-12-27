@@ -117,7 +117,7 @@ superRareList.each {
 }
 
 l.each {
-  outputWriter << "INSERT INTO superRare_skill(super_rare_id, skill_master_id) VALUES('${it.superRareId}','${it.skillId}'); "
+  outputWriter << "INSERT INTO super_rare_skill(super_rare_id, skill_master_id) VALUES('${it.superRareId}','${it.skillId}'); "
   outputWriter << "\n"
 }
 outputWriter.close()
