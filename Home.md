@@ -103,7 +103,6 @@ skillList.each {
 }
 
 def l = []
-def ll = []
 superRareList.each {
   def superRareId = it.ID
   if (it["効果"]) {
@@ -112,7 +111,6 @@ superRareList.each {
         l << ["superRareId" : superRareId, "skillId" : skillMap[it]]
       } else {
         println "${superRareId}, ${it}"
-        ll << it
       }
     }
   }
@@ -123,8 +121,4 @@ l.each {
   outputWriter << "\n"
 }
 outputWriter.close()
-
-ll.unique().each {
-  println it
-}
 ```
