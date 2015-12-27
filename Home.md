@@ -81,3 +81,50 @@ skillList.each {
 outputWriter.close()
 null
 ```
+
+### 超レアマスター、スキルマスターから紐付けのSQLを作成
+```groovy
+@Grab('com.xlson.groovycsv:groovycsv:1.1')
+import com.xlson.groovycsv.CsvParser
+
+def superRareListPath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\super_rare_master.csv/$
+def superRareListText = new File(superRareListPath).text
+def superRareList = new CsvParser().parse(superRareListText, separator: ',', quoteChar: '"')
+def skillListPath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\skill.csv/$
+def skillListText = new File(skillListPath).text
+def skillList = new CsvParser().parse(skillListText, separator: ',', quoteChar: '"')
+
+def outputPath = $/C:\work\20151227\output.sql/$
+def outputWriter = new File(outputPath).newWriter()
+
+def skillMap = [:]
+skillList.each {
+  skillMap[it["スキル名"]] = it.ID
+}
+
+def l = []
+def ll = []
+superRareList.each {
+  def superRareId = it.ID
+  if (it["効果"]) {
+    it["効果"].split(" ").each {
+      if (skillMap.containsKey(it)) {
+        l << ["superRareId" : superRareId, "skillId" : skillMap[it]]
+      } else {
+        println "${superRareId}, ${it}"
+        ll << it
+      }
+    }
+  }
+}
+
+l.each {
+  outputWriter << "INSERT INTO superRare_skill(super_rare_id, skill_master_id) VALUES('${it.superRareId}','${it.skillId}'); "
+  outputWriter << "\n"
+}
+outputWriter.close()
+
+ll.unique().each {
+  println it
+}
+```
