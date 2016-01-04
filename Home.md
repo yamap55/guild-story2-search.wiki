@@ -160,7 +160,7 @@ if (outputFile.exists()) {
 }
 
 itemList.each {
-  outputWriter << "INSERT INTO m_item(id, name, type_name, type_info, price, attack, dexterity, defense, evasion, magic_attack, magic_defense, critical, attack_count, max_hp, trap_release, magic_recovery, pronunciation) VALUES(${it.ID},'${it.名称}','${it.種別}','${it.種別詳細}',${it.価格?it.価格.replace(',','').replace('GP',''):0},${it.攻撃力?:0},${it.命中精度?:0},${it.防御力?:0},${it.回避能力?:0},${it.魔法攻撃力?:0},${it.魔法防御力?:0},${it.必殺率?:0},${it.攻撃回数?:0},${it.最大HP?:0},${it.罠解除能力?:0},${it.魔法回復量?:0},'${it.読みがな}');"
+  outputWriter << "INSERT INTO m_item(id, name, type_name, type_info, price, attack, dexterity, defense, evasion, magic_attack, magic_defense, critical, attack_count, max_hp, trap_release, magic_recovery, pronunciation) VALUES(${it.ID},'${it.名称}','${it.種別}','${it.種別詳細}',${it.価格&&it.価格!='GP'?it.価格.replace(',','').replace('GP',''):0},${it.攻撃力?:0},${it.命中精度?:0},${it.防御力?:0},${it.回避能力?:0},${it.魔法攻撃力?:0},${it.魔法防御力?:0},${it.必殺率?:0},${it.攻撃回数?:0},${it.最大HP?:0},${it.罠解除能力?:0},${it.魔法回復量?:0},'${it.読みがな}');"
   outputWriter << "\n"
 }
 outputWriter.close()
