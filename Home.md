@@ -34,7 +34,7 @@ def skillListPath = $/C:\work\workspace\guild-story2-search\guild-story2-search\
 def skillListText = new File(skillListPath).text
 def skillList = new CsvParser().parse(skillListText, separator: ',', quoteChar: '"')
 
-def outputPath = $/C:\work\20151211\output.sql/$
+def outputPath = $/C:\work\20151211\import-item-skill.sql/$
 def outputWriter = new File(outputPath).newWriter()
 
 def skillMap = [:]
@@ -95,7 +95,7 @@ def skillListPath = $/C:\work\workspace\guild-story2-search\guild-story2-search\
 def skillListText = new File(skillListPath).text
 def skillList = new CsvParser().parse(skillListText, separator: ',', quoteChar: '"')
 
-def outputPath = $/C:\work\20151227\output.sql/$
+def outputPath = $/C:\work\20151227\supre-rare-skill.sql/$
 def outputWriter = new File(outputPath).newWriter()
 
 def skillMap = [:]
@@ -107,7 +107,7 @@ def l = []
 superRareList.each {
   def superRareId = it.ID
   if (it["効果"]) {
-    it["効果"].split(" ").each {
+    it["効果"].split("　").each {
       if (skillMap.containsKey(it)) {
         l << ["superRareId" : superRareId, "skillId" : skillMap[it]]
       } else {
