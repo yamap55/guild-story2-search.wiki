@@ -72,7 +72,7 @@ def skillListPath = $/C:\work\workspace\guild-story2-search\guild-story2-search\
 def skillListText = new File(skillListPath).text
 def skillList = new CsvParser().parse(skillListText, separator: ',', quoteChar: '"')
 
-def outputPath = $/C:\work\20151211\skill.sql/$
+def outputPath = $/C:\work\20151211\import-skill-master.sql/$
 def outputWriter = new File(outputPath).newWriter()
 
 skillList.each {
@@ -95,7 +95,7 @@ def skillListPath = $/C:\work\workspace\guild-story2-search\guild-story2-search\
 def skillListText = new File(skillListPath).text
 def skillList = new CsvParser().parse(skillListText, separator: ',', quoteChar: '"')
 
-def outputPath = $/C:\work\20151227\supre-rare-skill.sql/$
+def outputPath = $/C:\work\20151227\import-supre-rare-skill/$
 def outputWriter = new File(outputPath).newWriter()
 
 def skillMap = [:]
@@ -133,7 +133,7 @@ def superRarePath = $/C:\work\workspace\guild-story2-search\guild-story2-search\
 def superRareText = new File(superRarePath).text
 def superRareList = new CsvParser().parse(superRareText, separator: ',', quoteChar: '"')
 
-def outputPath = $/C:\work\20151227\superRare.sql/$
+def outputPath = $/C:\work\20151227\import-supre-rare-master.sql/$
 def outputWriter = new File(outputPath).newWriter()
 
 superRareList.each {
@@ -152,7 +152,7 @@ def itemPath = $/C:\work\workspace\guild-story2-search\guild-story2-search\maste
 def itemText = new File(itemPath).text
 def itemList = new CsvParser().parse(itemText, separator: ',', quoteChar: '"')
 
-def outputPath = $/C:\work\20160104\item.sql/$
+def outputPath = $/C:\work\20160104\import-item-master.sql/$
 def outputFile = new File(outputPath)
 def outputWriter = outputFile.newWriter()
 
