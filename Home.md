@@ -1,4 +1,4 @@
-Welcome to the guild-story2-memo wiki!
+Welcome to the guild-story2-search wiki!
 
 ## メモ
 ### アイテムマスタ
@@ -27,10 +27,10 @@ $.each(list,function(i,d){console.log(d)});
 @Grab('com.xlson.groovycsv:groovycsv:1.1')
 import com.xlson.groovycsv.CsvParser
 
-def itemListPath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\item.csv/$
+def itemListPath = $/C:\work\workspace\guild-story2-search\guild-story2-search\master\item.csv/$
 def itemListText = new File(itemListPath).text
 def itemList = new CsvParser().parse(itemListText, separator: ',', quoteChar: '"')
-def skillListPath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\skill.csv/$
+def skillListPath = $/C:\work\workspace\guild-story2-search\guild-story2-search\master\skill.csv/$
 def skillListText = new File(skillListPath).text
 def skillList = new CsvParser().parse(skillListText, separator: ',', quoteChar: '"')
 
@@ -68,7 +68,7 @@ outputWriter.close()
 @Grab('com.xlson.groovycsv:groovycsv:1.1')
 import com.xlson.groovycsv.CsvParser
 
-def skillListPath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\skill.csv/$
+def skillListPath = $/C:\work\workspace\guild-story2-search\guild-story2-search\master\skill.csv/$
 def skillListText = new File(skillListPath).text
 def skillList = new CsvParser().parse(skillListText, separator: ',', quoteChar: '"')
 
@@ -88,10 +88,10 @@ null
 @Grab('com.xlson.groovycsv:groovycsv:1.1')
 import com.xlson.groovycsv.CsvParser
 
-def superRareListPath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\super_rare_master.csv/$
+def superRareListPath = $/C:\work\workspace\guild-story2-search\guild-story2-search\master\super_rare_master.csv/$
 def superRareListText = new File(superRareListPath).text
 def superRareList = new CsvParser().parse(superRareListText, separator: ',', quoteChar: '"')
-def skillListPath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\skill.csv/$
+def skillListPath = $/C:\work\workspace\guild-story2-search\guild-story2-search\master\skill.csv/$
 def skillListText = new File(skillListPath).text
 def skillList = new CsvParser().parse(skillListText, separator: ',', quoteChar: '"')
 
@@ -129,7 +129,7 @@ outputWriter.close()
 @Grab('com.xlson.groovycsv:groovycsv:1.1')
 import com.xlson.groovycsv.CsvParser
 
-def superRarePath = $/C:\work\workspace\guild-story2-memo\guild-story2-memo\master\super_rare_master.csv/$
+def superRarePath = $/C:\work\workspace\guild-story2-search\guild-story2-search\master\super_rare_master.csv/$
 def superRareText = new File(superRarePath).text
 def superRareList = new CsvParser().parse(superRareText, separator: ',', quoteChar: '"')
 
